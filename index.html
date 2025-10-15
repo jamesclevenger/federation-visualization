@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Federation - Wireframe Style</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kalam', cursive;
+            background: #f8f8f8;
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            transform: rotate(-1deg);
+            color: #2c3e50;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            color: #7f8c8d;
+            transform: rotate(0.5deg);
+        }
+
+        .control-panel {
+            background: white;
+            border: 3px solid #2c3e50;
+            border-radius: 0;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 5px 5px 0px #bdc3c7;
+            transform: rotate(-0.5deg);
+        }
+
+        .scenario-selector h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+            text-decoration: underline;
+            text-decoration-style: wavy;
+        }
+
+        .scenario-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .scenario-btn {
+            padding: 12px 24px;
+            border: 2px solid #2c3e50;
+            border-radius: 0;
+            background: white;
+            color: #2c3e50;
+            cursor: pointer;
+            font-family: 'Kalam', cursive;
+            font-weight: 400;
+            transform: rotate(-1deg);
+            transition: all 0.3s ease;
+        }
+
+        .scenario-btn:hover {
+            background: #ecf0f1;
+            transform: rotate(1deg) scale(1.05);
+        }
+
+        .scenario-btn.active {
+            background: #2c3e50;
+            color: white;
+            transform: rotate(0deg);
+        }
+
+        .go-btn {
+            padding: 8px 20px;
+            border: 2px solid #e74c3c;
+            border-radius: 0;
+            background: white;
+            color: #e74c3c;
+            cursor: pointer;
+            font-family: 'Kalam', cursive;
+            font-weight: 700;
+            font-size: 1em;
+            transform: rotate(-2deg);
+            transition: all 0.3s ease;
+            box-shadow: 3px 3px 0px #c0392b;
+            margin: 0 5px;
+        }
+
+        .go-btn:hover {
+            background: #e74c3c;
+            color: white;
+            transform: rotate(2deg) scale(1.05);
+            box-shadow: 4px 4px 0px #c0392b;
+        }
+
+        .go-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: rotate(-2deg);
+        }
+
+        .cancel-btn {
+            transform: rotate(1deg);
+            border-color: #95a5a6;
+            color: #95a5a6;
+            box-shadow: 3px 3px 0px #7f8c8d;
+        }
+
+        .cancel-btn:hover {
+            background: #95a5a6;
+            color: white;
+            box-shadow: 4px 4px 0px #7f8c8d;
+        }
+
+        .step-label {
+            position: absolute;
+            background: white;
+            border: 2px solid #e74c3c;
+            padding: 8px 12px;
+            font-family: 'Kalam', cursive;
+            font-weight: bold;
+            color: #e74c3c;
+            border-radius: 0;
+            font-size: 0.9em;
+            transform: rotate(-3deg);
+            box-shadow: 3px 3px 0px #c0392b;
+            z-index: 15;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .step-label.show {
+            opacity: 1;
+        }
+
+        .settings-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border: 2px solid #2c3e50;
+            padding: 10px 15px;
+            font-family: 'Kalam', cursive;
+            font-weight: bold;
+            color: #2c3e50;
+            cursor: pointer;
+            border-radius: 0;
+            transform: rotate(-1deg);
+            transition: all 0.3s ease;
+            box-shadow: 3px 3px 0px #bdc3c7;
+            z-index: 100;
+        }
+
+        .settings-toggle:hover {
+            background: #ecf0f1;
+            transform: rotate(1deg) scale(1.05);
+        }
+
+        .settings-panel {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: white;
+            border: 3px solid #2c3e50;
+            padding: 20px;
+            font-family: 'Kalam', cursive;
+            color: #2c3e50;
+            border-radius: 0;
+            transform: rotate(0.5deg);
+            box-shadow: 5px 5px 0px #bdc3c7;
+            display: none;
+            z-index: 100;
+            min-width: 250px;
+        }
+
+        .settings-panel h4 {
+            margin-bottom: 15px;
+            text-decoration: underline;
+            text-decoration-style: wavy;
+        }
+
+        .setting-group {
+            margin-bottom: 15px;
+        }
+
+        .setting-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .setting-group select {
+            width: 100%;
+            padding: 5px;
+            border: 2px solid #7f8c8d;
+            background: white;
+            font-family: 'Kalam', cursive;
+            font-size: 0.9em;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .data-cycle-caption {
+            background: white;
+            border: 2px solid #7f8c8d;
+            padding: 20px;
+            margin-top: 20px;
+            font-family: 'Kalam', cursive;
+            font-size: 0.95em;
+            color: #2c3e50;
+            transform: rotate(-0.5deg);
+            box-shadow: 3px 3px 0px #bdc3c7;
+        }
+
+        .caption-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #e74c3c;
+            text-decoration: underline;
+            text-decoration-style: wavy;
+        }
+
+        .caption-steps {
+            line-height: 1.6;
+        }
+
+        .caption-step {
+            margin-bottom: 5px;
+        }
+
+        .visualization-area {
+            background: white;
+            border: 3px solid #2c3e50;
+            padding: 30px;
+            min-height: 500px;
+            box-shadow: 8px 8px 0px #bdc3c7;
+            position: relative;
+            overflow: hidden;
+            transform: rotate(0.3deg);
+        }
+
+        .architecture-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 400px;
+            position: relative;
+        }
+
+        .data-source {
+            width: 120px;
+            height: 100px;
+            background: white;
+            border: 3px solid #34495e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 0.9em;
+            position: relative;
+            transform: rotate(-2deg);
+        }
+
+        .data-source::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border: 1px dashed #7f8c8d;
+            pointer-events: none;
+        }
+
+        .federation-layer {
+            width: 150px;
+            height: 120px;
+            background: white;
+            border: 3px solid #27ae60;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #27ae60;
+            font-weight: bold;
+            text-align: center;
+            transform: rotate(1deg);
+            position: relative;
+        }
+
+        .federation-layer::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border: 1px dashed #2ecc71;
+            pointer-events: none;
+        }
+
+        .data-warehouse {
+            width: 140px;
+            height: 110px;
+            background: white;
+            border: 3px solid #e67e22;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #e67e22;
+            font-weight: bold;
+            text-align: center;
+            transform: rotate(-1deg);
+            position: relative;
+        }
+
+        .data-warehouse::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border: 1px dashed #f39c12;
+            pointer-events: none;
+        }
+
+        .data-packet {
+            width: 16px;
+            height: 16px;
+            position: absolute;
+            opacity: 0;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .file-icon {
+            background: white;
+            border: 2px solid #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3498db;
+            font-size: 8px;
+            font-weight: bold;
+            transform: rotate(-5deg);
+        }
+
+        .combined-data {
+            background: white;
+            border: 2px solid #27ae60;
+            border-radius: 50%;
+            transform: rotate(10deg);
+        }
+
+        .flow-line {
+            stroke: #2c3e50;
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 8,4;
+            opacity: 0.7;
+        }
+
+        .metrics-panel {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .metric {
+            background: white;
+            border: 2px solid #95a5a6;
+            padding: 20px;
+            text-align: center;
+            min-width: 150px;
+            flex: 1;
+            transform: rotate(-1deg);
+        }
+
+        .metric:nth-child(even) {
+            transform: rotate(1deg);
+        }
+
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .metric-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .federation .metric-value {
+            color: #27ae60;
+        }
+
+        .replication .metric-value {
+            color: #e67e22;
+        }
+
+        .sketch-arrow {
+            position: absolute;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .arrow-path {
+            stroke: #2c3e50;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="control-panel">
+            <div class="scenario-selector">
+                <h1 style="font-size: 2em; margin-bottom: 15px; transform: rotate(-0.5deg); color: #2c3e50;">Data Federation vs Replication</h1>
+                <h3>Choose Your Scenario</h3>
+                <div class="scenario-buttons">
+                    <button class="scenario-btn active" data-scenario="small-files">Files</button>
+                    <button class="scenario-btn" data-scenario="query-federation">Query Federation</button>
+                    <button class="scenario-btn" data-scenario="replication">Replication</button>
+                    <button class="scenario-btn" data-scenario="comparison">Compare</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="visualization-area">
+            <div id="architecture-display"></div>
+            <div style="text-align: center; margin: 25px 0;">
+                <div style="display: inline-block;">
+                    <button id="go-button" class="go-btn">Go! 🚀</button>
+                    <button id="cancel-reset-button" class="go-btn cancel-btn">Cancel/Reset</button>
+                </div>
+                <div style="font-family: 'Kalam', cursive; font-size: 1.4em; color: #7f8c8d; margin-top: 8px; transform: rotate(-0.5deg);">
+                    Timescale Note: Each additional second after 1 second in the animation is up to a minute of real time.
+                </div>
+            </div>
+            <div class="metrics-panel" id="metrics-panel"></div>
+            <div class="data-cycle-caption" id="data-cycle-caption"></div>
+        </div>
+    </div>
+
+    <div class="settings-toggle" id="settings-toggle">
+        ⚙️ Settings
+    </div>
+
+    <div class="settings-panel" id="settings-panel">
+        <h4>Network Settings</h4>
+        <div class="setting-group">
+            <label for="data-volume">Data Volume:</label>
+            <select id="data-volume">
+                <option value="100">100k (default)</option>
+                <option value="2000">2MB</option>
+                <option value="100000">100MB</option>
+                <option value="500000">500MB</option>
+            </select>
+        </div>
+        <div class="setting-group">
+            <label for="network-speed">Network Speed:</label>
+            <select id="network-speed">
+                <option value="256">256kb/s</option>
+                <option value="1000">1MB/s</option>
+                <option value="10000">10MB/s</option>
+                <option value="100000" selected>100MB/s (default)</option>
+            </select>
+        </div>
+    </div>
+
+    <script>
+        class WireframeVisualization {
+            constructor() {
+                this.currentScenario = 'small-files';
+                this.animationInterval = null;
+                this.animationTimeouts = [];
+                this.animationFrames = [];
+                this.settings = {
+                    dataVolume: 100, // KB
+                    networkSpeed: 100000 // KB/s
+                };
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.renderScenario(this.currentScenario);
+            }
+
+            setupEventListeners() {
+                document.querySelectorAll('.scenario-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+                        e.target.classList.add('active');
+                        this.currentScenario = e.target.dataset.scenario;
+                        this.renderScenario(this.currentScenario);
+                    });
+                });
+
+                document.getElementById('go-button').addEventListener('click', () => {
+                    this.startSequentialAnimation();
+                });
+
+                document.getElementById('cancel-reset-button').addEventListener('click', () => {
+                    this.cancelAndResetAnimation();
+                });
+
+                // Settings toggle
+                document.getElementById('settings-toggle').addEventListener('click', () => {
+                    const panel = document.getElementById('settings-panel');
+                    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+                });
+
+                // Settings change handlers
+                document.getElementById('data-volume').addEventListener('change', (e) => {
+                    this.settings.dataVolume = parseInt(e.target.value);
+                });
+
+                document.getElementById('network-speed').addEventListener('change', (e) => {
+                    this.settings.networkSpeed = parseInt(e.target.value);
+                });
+
+                // Close settings panel when clicking outside
+                document.addEventListener('click', (e) => {
+                    const panel = document.getElementById('settings-panel');
+                    const toggle = document.getElementById('settings-toggle');
+                    if (!panel.contains(e.target) && !toggle.contains(e.target)) {
+                        panel.style.display = 'none';
+                    }
+                });
+            }
+
+            calculateTransferTime() {
+                // Transfer time in seconds = data volume (KB) / network speed (KB/s)
+                const transferTimeSeconds = this.settings.dataVolume / this.settings.networkSpeed;
+                // Convert to milliseconds and scale for animation (minimum 500ms, maximum 30000ms)
+                // Time scaling: 1 second of animation = 1 minute of real transfer time
+                return Math.max(500, Math.min(30000, transferTimeSeconds * 1000));
+            }
+
+            renderScenario(scenario) {
+                const display = document.getElementById('architecture-display');
+                const metrics = document.getElementById('metrics-panel');
+                const caption = document.getElementById('data-cycle-caption');
+                const goButton = document.getElementById('go-button');
+                
+                this.clearAnimations();
+                this.clearStepLabels();
+
+                // Show/hide Go button, Cancel/Reset button, and time caption based on scenario
+                const cancelResetButton = document.getElementById('cancel-reset-button');
+                const timeCaption = document.querySelector('[style*="1 second of animation"]');
+                if (scenario === 'comparison') {
+                    goButton.style.display = 'none';
+                    cancelResetButton.style.display = 'none';
+                    if (timeCaption) timeCaption.style.display = 'none';
+                } else {
+                    goButton.style.display = 'block';
+                    cancelResetButton.style.display = 'inline-block';
+                    if (timeCaption) timeCaption.style.display = 'block';
+                }
+
+                switch (scenario) {
+                    case 'small-files':
+                        this.renderSmallFilesFederation(display, metrics, caption);
+                        break;
+                    case 'query-federation':
+                        this.renderQueryFederation(display, metrics, caption);
+                        break;
+                    case 'replication':
+                        this.renderReplication(display, metrics, caption);
+                        break;
+                    case 'comparison':
+                        this.renderComparison(display, metrics, caption);
+                        break;
+                }
+            }
+
+            renderSmallFilesFederation(display, metrics, caption) {
+                display.innerHTML = `
+                    <div class="architecture-container" id="small-files-container">
+                        <svg class="sketch-arrow" width="100%" height="100%" style="position: absolute; top: 0; left: 0;">
+                            <path class="arrow-path" d="M 600 200 L 500 200" />
+                            <path class="arrow-path" d="M 350 200 Q 250 150 180 120" />
+                            <path class="arrow-path" d="M 350 200 Q 250 280 180 320" />
+                        </svg>
+                        <div class="data-source" id="user-source" style="position: absolute; left: 600px; top: 120px; width: 180px; height: 160px; border-color: #9b59b6; color: #9b59b6;">
+                            <div style="font-size: 1.1em; margin-bottom: 10px;">User 👤</div>
+                            <div id="result-box" class="data-source" style="width: 80px; height: 50px; border-color: #27ae60; color: #27ae60; font-size: 0.8em; margin: 0; position: relative; display: none;">
+                                <div>Result 📊</div>
+                                <small style="font-size: 0.7em;">combined</small>
+                            </div>
+                        </div>
+                        <div class="federation-layer" id="federation-dest" style="position: absolute; left: 350px; top: 150px;">
+                            <div>Federation</div>
+                            <div>Engine ✨</div>
+                            <small>file operatons</small>
+                        </div>
+                        <div class="data-source" id="source-a" style="position: absolute; left: 50px; top: 70px;">
+                            <div>Source A</div>
+                            <small>CSV stuff</small>
+                        </div>
+                        <div class="data-source" id="source-b" style="position: absolute; left: 50px; top: 270px;">
+                            <div>Source B</div>
+                            <small>JSON data</small>
+                        </div>
+                    </div>
+                `;
+
+                metrics.innerHTML = `
+                    <div class="metric federation">
+                        <div class="metric-value">Slowest</div>
+                        <div class="metric-label">Query Speed</div>
+                    </div>
+                    <div class="metric federation">
+                        <div class="metric-value">Temp Storage Only</div>
+                        <div class="metric-label">Storage</div>
+                    </div>
+                    <div class="metric federation">
+                        <div class="metric-value">Fresh</div>
+                        <div class="metric-label">Data Recency</div>
+                    </div>
+                    <div class="metric federation">
+                        <div class="metric-value">File Server</div>
+                        <div class="metric-label">Source Requirements</div>
+                    </div>
+                `;
+
+                caption.innerHTML = `
+                    <div class="caption-title">Data Federation Cycle ~ Files Scenario</div>
+                    <div class="caption-steps">
+                        <div class="caption-step">1. 👤 User sends a query requesting data</div>
+                        <div class="caption-step">2. ⚡ Federation layer requests data from both sources</div>
+                        <div class="caption-step">3. 📄 Data Files downloaded (ex CSV & JSON)</div>
+                        <div class="caption-step">4. ✨ Federation layer combines data</div>
+                        <div class="caption-step">5. 📊 Combined result sent back to user</div>
+                    </div>
+                `;
+            }
+
+            renderQueryFederation(display, metrics, caption) {
+                display.innerHTML = `
+                    <div class="architecture-container" id="query-federation-container">
+                        <svg class="sketch-arrow" width="100%" height="100%" style="position: absolute; top: 0; left: 0;">
+                            <path class="arrow-path" d="M 600 200 L 500 200" />
+                            <path class="arrow-path" d="M 350 200 Q 250 150 180 130" />
+                            <path class="arrow-path" d="M 350 200 Q 250 280 180 290" />
+                        </svg>
+                        <div class="data-source" id="user-source-query" style="position: absolute; left: 600px; top: 120px; width: 180px; height: 160px; border-color: #9b59b6; color: #9b59b6;">
+                            <div style="font-size: 1.1em; margin-bottom: 10px;">User 👤</div>
+                            <div id="query-result-box" class="data-source" style="width: 80px; height: 50px; border-color: #27ae60; color: #27ae60; font-size: 0.8em; margin: 0; position: relative; display: none;">
+                                <div>Result 📊</div>
+                                <small style="font-size: 0.7em;">unified</small>
+                            </div>
+                        </div>
+                        <div class="federation-layer" id="query-router" style="position: absolute; left: 350px; top: 150px;">
+                            <div>Federation</div>
+                            <div>Engine ✨</div>
+                            <small>query router</small>
+                        </div>
+                        <div class="data-source" id="mysql-source" style="position: absolute; left: 50px; top: 100px;">
+                            <div>REST (ex BrAPI)</div>
+                            <small>REST query</small>
+                        </div>
+                        <div class="data-source" id="postgres-source" style="position: absolute; left: 50px; top: 240px;">
+                            <div>PostgreSQL (ex EBS Database)</div>
+                            <small>sql query</small>
+                        </div>
+                    </div>
+                `;
+
+                metrics.innerHTML = `
+                    <div class="metric federation">
+                        <div class="metric-value">Better</div>
+                        <div class="metric-label">Query Performance</div>
+                    </div>
+                    <div class="metric federation">
+                        <div class="metric-value">Temporary Only</div>
+                        <div class="metric-label">Storage</div>
+                    </div>
+                    <div class="metric federation">
+                        <div class="metric-value">Fresh</div>
+                        <div class="metric-label">Data Recency</div>
+                    </div>
+                    <div class="metric federation">
+                        <div class="metric-value">Query Server</div>
+                        <div class="metric-label">Source Requirements</div>
+                    </div>
+                `;
+
+                caption.innerHTML = `
+                    <div class="caption-title">Data Federation Cycle ~ Query Federation Scenario</div>
+                    <div class="caption-steps">
+                        <div class="caption-step">1. 👤 User sends a complex query requiring data from multiple DBs</div>
+                        <div class="caption-step">2. ⚡ Federation Layer's query router forwards requests to MySQL & PostgreSQL</div>
+                        <div class="caption-step">3. 🗄️ Database sources execute queries and return results</div>
+                        <div class="caption-step">4. ✨ Federation engine combines query results intelligently</div>
+                        <div class="caption-step">5. 📊 Unified answer delivered to user</div>
+                    </div>
+                `;
+            }
+
+            renderReplication(display, metrics, caption) {
+                display.innerHTML = `
+                    <div class="architecture-container" id="replication-container">
+                        <svg class="sketch-arrow" width="100%" height="100%" style="position: absolute; top: 0; left: 0;">
+                            <path class="arrow-path" d="M 180 140 Q 250 160 300 200" />
+                            <path class="arrow-path" d="M 180 300 Q 250 260 300 200" />
+                            <path class="arrow-path" d="M 440 200 L 600 200" />
+                        </svg>
+                        <div class="data-source" id="prod-source" style="position: absolute; left: 50px; top: 90px;">
+                            <div>Source A</div>
+                            <small>Prod DB</small>
+                        </div>
+                        <div class="data-source" id="crm-source" style="position: absolute; left: 50px; top: 250px;">
+                            <div>Source B</div>
+                            <small>CRM Thing</small>
+                        </div>
+                        <div style="position: absolute; left: 300px; top: 120px; text-align: center;">
+                            <div class="data-warehouse" id="data-warehouse">
+                                <div>Data</div>
+                                <div>Lakehouse</div>
+                                <small>Stores Replicas</small>
+                            </div>
+                        </div>
+                        <div class="data-source" id="user-source-replication" style="position: absolute; left: 600px; top: 120px; width: 180px; height: 160px; border-color: #9b59b6; color: #9b59b6;">
+                            <div style="font-size: 1.1em; margin-bottom: 10px;">User 👤</div>
+                            <div id="replication-result-box" class="data-source" style="width: 80px; height: 50px; border-color: #27ae60; color: #27ae60; font-size: 0.8em; margin: 0; position: relative; display: none;">
+                                <div>Result 📊</div>
+                                <small style="font-size: 0.7em;">analytics</small>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                metrics.innerHTML = `
+                    <div class="metric replication">
+                        <div class="metric-value">Fastest</div>
+                        <div class="metric-label">Query Time</div>
+                    </div>
+                    <div class="metric replication">
+                        <div class="metric-value">Terabytes</div>
+                        <div class="metric-label">Storage Used</div>
+                    </div>
+                    <div class="metric replication">
+                        <div class="metric-value">Stale</div>
+                        <div class="metric-label">Data Recency</div>
+                    </div>
+                    <div class="metric replication">
+                        <div class="metric-value">Replication Process</div>
+                        <div class="metric-label">Source Requirements</div>
+                    </div>
+                `;
+
+                caption.innerHTML = `
+                    <div class="caption-title">Data Replication Cycle ~ Traditional ETL Approach</div>
+                    <div class="caption-steps">
+                        <div class="caption-step">1. 🏭 ETL process extracts data from production & CRM systems</div>
+                        <div class="caption-step">2. 🔄 Data is transformed and loaded into central warehouse</div>
+                        <div class="caption-step">3. 📊 Analytics dashboard queries the warehouse copy</div>
+                        <div class="caption-step">4. ⚡ Fast queries but data may be stale</div>
+                        <div class="caption-step">5. 💾 Requires significant storage space</div>
+                    </div>
+                `;
+            }
+
+            renderComparison(display, metrics, caption) {
+                display.innerHTML = ``;
+
+                metrics.innerHTML = `
+                    <div style="width: 100%; margin-bottom: 30px;">
+                        <h3 style="text-align: center; margin-bottom: 15px; color: #27ae60; font-family: 'Kalam', cursive; text-decoration: underline;">Federation Metrics</h3>
+                        <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 15px;">
+                            <div class="metric federation">
+                                <div class="metric-value">Slower</div>
+                                <div class="metric-label">Query Performance</div>
+                            </div>
+                            <div class="metric federation">
+                                <div class="metric-value">Temporary Only</div>
+                                <div class="metric-label">Storage</div>
+                            </div>
+                            <div class="metric federation">
+                                <div class="metric-value">Fresh</div>
+                                <div class="metric-label">Data Recency</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="width: 100%;">
+                        <h3 style="text-align: center; margin-bottom: 15px; color: #e67e22; font-family: 'Kalam', cursive; text-decoration: underline;">Replication Metrics</h3>
+                        <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 15px;">
+                        <div class="metric replication">
+                            <div class="metric-value">Fastest</div>
+                            <div class="metric-label">Query Time</div>
+                        </div>
+                        <div class="metric replication">
+                            <div class="metric-value">Terabytes</div>
+                            <div class="metric-label">Storage Used</div>
+                        </div>
+                        <div class="metric replication">
+                            <div class="metric-value">Stale</div>
+                            <div class="metric-label">Data Recency</div>
+                        </div>
+                        <div class="metric replication">
+                            <div class="metric-value">Replication Process</div>
+                            <div class="metric-label">Source Requirements</div>
+                        </div>
+                        </div>
+                    </div>
+                `;
+
+                caption.innerHTML = `
+                    <div class="caption-title">Federation vs Replication ~ Side by Side</div>
+                    <div class="caption-steps">
+                        <div class="caption-step">🟢 <strong>Federation:</strong> Virtual access, real-time data, low storage</div>
+                        <div class="caption-step">🟠 <strong>Replication:</strong> Physical copies, faster queries, high storage</div>
+                        <div class="caption-step">💡 <strong>Trade-off:</strong> Freshness vs Speed, Storage vs Network</div>
+                        <div class="caption-step">🎯 <strong>Choose based on:</strong> Data freshness requirements & infrastructure</div>
+                    </div>
+                `;
+            }
+
+            startSequentialAnimation() {
+                this.clearAnimations();
+                this.clearStepLabels();
+                
+                const goBtn = document.getElementById('go-button');
+                goBtn.disabled = true;
+                
+                // Check which scenario we're in
+                if (this.currentScenario === 'query-federation') {
+                    this.startQueryFederationAnimation();
+                    return;
+                } else if (this.currentScenario === 'replication') {
+                    this.startReplicationAnimation();
+                    return;
+                }
+                
+                // Files scenario animation
+                // Step 1: User sends query
+                this.showStepLabel("1. User sends query", 600, 80);
+                this.createQueryPacket(600, 200, 500, 200, 1000, () => {
+                    
+                    // Step 2: Federation requests data from sources
+                    const timeout1 = setTimeout(() => {
+                        this.showStepLabel("2. Federation requests data", 350, 100);
+                        this.createRequestPacket(350, 200, 180, 120, 800, () => {});
+                        this.createRequestPacket(350, 200, 180, 320, 800, () => {});
+                        
+                        // Step 3: Sources send data back
+                        const timeout2 = setTimeout(() => {
+                            this.showStepLabel("3. Data downloaded from sources", 180, 50);
+                            const transferTime = this.calculateTransferTime();
+                            this.createDataPacket(180, 120, 350, 200, transferTime, 'csv', () => {});
+                            this.createDataPacket(180, 320, 350, 200, transferTime, 'json', () => {
+                                
+                                // Step 4: Federation combines data
+                                const timeout3 = setTimeout(() => {
+                                    this.showStepLabel("4. Combining data...", 350, 100);
+                                    this.showCombiningEffect(() => {
+                                        
+                                        // Step 5: Send result to user
+                                        const timeout4 = setTimeout(() => {
+                                            this.showStepLabel("5. Sending result", 500, 100);
+                                            this.createResultPacket(500, 200, 600, 200, 1000, () => {
+                                                // Show the result box when data reaches user
+                                                const resultBox = document.getElementById('result-box');
+                                                if (resultBox) {
+                                                    resultBox.style.display = 'flex';
+                                                    resultBox.style.animation = 'pulse 0.5s ease-in-out 2';
+                                                }
+                                                const timeout5 = setTimeout(() => {
+                                                    this.clearStepLabels();
+                                                    goBtn.disabled = false;
+                                                }, 1000);
+                                                this.animationTimeouts.push(timeout5);
+                                            });
+                                        }, 1000);
+                                        this.animationTimeouts.push(timeout4);
+                                    });
+                                }, 500);
+                                this.animationTimeouts.push(timeout3);
+                            });
+                        }, 1000);
+                        this.animationTimeouts.push(timeout2);
+                    }, 500);
+                    this.animationTimeouts.push(timeout1);
+                });
+            }
+
+            startQueryFederationAnimation() {
+                const goBtn = document.getElementById('go-button');
+                goBtn.disabled = true;
+                
+                // Step 1: User sends query
+                this.showStepLabel("1. User sends query", 600, 80);
+                this.createQueryPacket(600, 200, 500, 200, 1000, () => {
+                    
+                    // Step 2: Query router requests data from databases
+                    setTimeout(() => {
+                        this.showStepLabel("2. Router requests from DBs", 350, 100);
+                        this.createRequestPacket(350, 200, 180, 130, 800, () => {});
+                        this.createRequestPacket(350, 200, 180, 290, 800, () => {});
+                        
+                        // Step 3: Databases send query results back
+                        setTimeout(() => {
+                            this.showStepLabel("3. DBs send results", 180, 50);
+                            const transferTime = this.calculateTransferTime();
+                            this.createDataPacket(180, 130, 350, 200, transferTime, 'sql', () => {});
+                            
+                            // Wait for the second packet to complete before proceeding
+                            this.createDataPacket(180, 290, 350, 200, transferTime, 'sql', () => {
+                                
+                                // Step 4: Query router combines results
+                                setTimeout(() => {
+                                    this.showStepLabel("4. Combining results...", 350, 100);
+                                    
+                                    // Use query-router instead of federation-dest for combining effect
+                                    const queryRouter = document.getElementById('query-router');
+                                    if (queryRouter) {
+                                        queryRouter.style.animation = 'pulse 0.5s ease-in-out 3';
+                                        queryRouter.style.boxShadow = '0 0 20px #27ae60';
+                                        setTimeout(() => {
+                                            queryRouter.style.animation = '';
+                                            queryRouter.style.boxShadow = '';
+                                            
+                                            // Step 5: Send unified result to user
+                                            setTimeout(() => {
+                                                this.showStepLabel("5. Sending unified result", 500, 100);
+                                                this.createResultPacket(500, 200, 600, 200, 1000, () => {
+                                                    // Show the query result box when data reaches user
+                                                    const queryResultBox = document.getElementById('query-result-box');
+                                                    if (queryResultBox) {
+                                                        queryResultBox.style.display = 'flex';
+                                                        queryResultBox.style.animation = 'pulse 0.5s ease-in-out 2';
+                                                    }
+                                                    setTimeout(() => {
+                                                        this.clearStepLabels();
+                                                        goBtn.disabled = false;
+                                                    }, 1000);
+                                                });
+                                            }, 1000);
+                                        }, 1500);
+                                    }
+                                }, 500);
+                            });
+                        }, 1000);
+                    }, 500);
+                });
+            }
+
+            startReplicationAnimation() {
+                const goBtn = document.getElementById('go-button');
+                goBtn.disabled = true;
+                
+                // Step 1: User sends query to warehouse
+                this.showStepLabel("1. User queries warehouse", 600, 80);
+                this.createQueryPacket(600, 200, 470, 200, 1000, () => {
+                    
+                    // Step 2: Warehouse processes query (ETL already loaded data)
+                    setTimeout(() => {
+                        this.showStepLabel("2. Warehouse processes query", 350, 100);
+                        
+                        // Show warehouse processing effect
+                        const warehouse = document.getElementById('data-warehouse');
+                        if (warehouse) {
+                            warehouse.style.animation = 'pulse 0.5s ease-in-out 2';
+                            warehouse.style.boxShadow = '0 0 20px #e67e22';
+                            setTimeout(() => {
+                                warehouse.style.animation = '';
+                                warehouse.style.boxShadow = '';
+                                
+                                // Step 3: Send result back to user
+                                setTimeout(() => {
+                                    this.showStepLabel("3. Sending analytics result", 470, 100);
+                                    this.createResultPacket(470, 200, 600, 200, 1000, () => {
+                                        // Show the replication result box when data reaches user
+                                        const replicationResultBox = document.getElementById('replication-result-box');
+                                        if (replicationResultBox) {
+                                            replicationResultBox.style.display = 'flex';
+                                            replicationResultBox.style.animation = 'pulse 0.5s ease-in-out 2';
+                                        }
+                                        
+                                        // Step 4: Show lakehouse refresh
+                                        setTimeout(() => {
+                                            this.showStepLabel("4. Lakehouse data refreshed independently", 250, 50);
+                                            const transferTime = this.calculateTransferTime();
+                                            this.createDataPacket(180, 140, 380, 200, transferTime, 'etl', () => {});
+                                            this.createDataPacket(180, 300, 380, 200, transferTime, 'etl', () => {
+                                                // Show warehouse refresh effect
+                                                const warehouse = document.getElementById('data-warehouse');
+                                                if (warehouse) {
+                                                    warehouse.style.animation = 'pulse 0.5s ease-in-out 2';
+                                                    warehouse.style.boxShadow = '0 0 20px #3498db';
+                                                    setTimeout(() => {
+                                                        warehouse.style.animation = '';
+                                                        warehouse.style.boxShadow = '';
+                                                        setTimeout(() => {
+                                                            this.clearStepLabels();
+                                                            goBtn.disabled = false;
+                                                        }, 2000);
+                                                    }, 1000);
+                                                }
+                                            });
+                                        }, 1500);
+                                    });
+                                }, 1000);
+                            }, 1000);
+                        }
+                    }, 500);
+                });
+            }
+
+            showStepLabel(text, x, y) {
+                this.clearStepLabels();
+                const container = document.querySelector('.architecture-container');
+                const label = document.createElement('div');
+                label.className = 'step-label show';
+                label.textContent = text;
+                label.style.left = x + 'px';
+                label.style.top = y + 'px';
+                container.appendChild(label);
+            }
+
+            clearStepLabels() {
+                document.querySelectorAll('.step-label').forEach(label => {
+                    if (label.parentNode) {
+                        label.parentNode.removeChild(label);
+                    }
+                });
+            }
+
+            createQueryPacket(startX, startY, endX, endY, duration, callback) {
+                const container = document.querySelector('.architecture-container');
+                const packet = document.createElement('div');
+                packet.className = 'data-packet';
+                packet.style.left = startX + 'px';
+                packet.style.top = startY + 'px';
+                packet.style.opacity = '1';
+                packet.style.width = '20px';
+                packet.style.height = '16px';
+                packet.style.background = '#9b59b6';
+                packet.style.borderRadius = '3px';
+                packet.style.display = 'flex';
+                packet.style.alignItems = 'center';
+                packet.style.justifyContent = 'center';
+                packet.style.color = 'white';
+                packet.style.fontSize = '10px';
+                packet.style.fontWeight = 'bold';
+                packet.innerHTML = '?';
+                
+                container.appendChild(packet);
+                this.animatePacket(packet, startX, startY, endX, endY, duration, callback);
+            }
+
+            createRequestPacket(startX, startY, endX, endY, duration, callback) {
+                const container = document.querySelector('.architecture-container');
+                const packet = document.createElement('div');
+                packet.className = 'data-packet';
+                packet.style.left = startX + 'px';
+                packet.style.top = startY + 'px';
+                packet.style.opacity = '1';
+                packet.style.width = '16px';
+                packet.style.height = '16px';
+                packet.style.background = '#e74c3c';
+                packet.style.borderRadius = '50%';
+                packet.style.display = 'flex';
+                packet.style.alignItems = 'center';
+                packet.style.justifyContent = 'center';
+                packet.style.color = 'white';
+                packet.style.fontSize = '8px';
+                packet.innerHTML = '!';
+                
+                container.appendChild(packet);
+                this.animatePacket(packet, startX, startY, endX, endY, duration, callback);
+            }
+
+            createDataPacket(startX, startY, endX, endY, duration, type, callback) {
+                const container = document.querySelector('.architecture-container');
+                const packet = document.createElement('div');
+                packet.className = 'data-packet file-icon';
+                packet.style.left = startX + 'px';
+                packet.style.top = startY + 'px';
+                packet.style.opacity = '1';
+                packet.style.width = '18px';
+                packet.style.height = '18px';
+                packet.style.background = '#3498db';
+                packet.style.borderRadius = '3px';
+                packet.style.display = 'flex';
+                packet.style.alignItems = 'center';
+                packet.style.justifyContent = 'center';
+                packet.style.color = 'white';
+                packet.style.fontSize = '8px';
+                packet.style.fontWeight = 'bold';
+                packet.innerHTML = type === 'csv' ? 'CSV' : type === 'json' ? 'JSON' : type === 'sql' ? 'SQL' : 'ETL';
+                
+                container.appendChild(packet);
+                this.animatePacket(packet, startX, startY, endX, endY, duration, callback);
+            }
+
+            createResultPacket(startX, startY, endX, endY, duration, callback) {
+                const container = document.querySelector('.architecture-container');
+                const packet = document.createElement('div');
+                packet.className = 'data-packet';
+                packet.style.left = startX + 'px';
+                packet.style.top = startY + 'px';
+                packet.style.opacity = '1';
+                packet.style.width = '20px';
+                packet.style.height = '20px';
+                packet.style.background = 'linear-gradient(45deg, #27ae60, #2ecc71)';
+                packet.style.borderRadius = '50%';
+                packet.style.display = 'flex';
+                packet.style.alignItems = 'center';
+                packet.style.justifyContent = 'center';
+                packet.style.color = 'white';
+                packet.style.fontSize = '10px';
+                packet.innerHTML = '📊';
+                
+                container.appendChild(packet);
+                this.animatePacket(packet, startX, startY, endX, endY, duration, callback);
+            }
+
+            showCombiningEffect(callback) {
+                const federationBox = document.getElementById('federation-dest');
+                if (federationBox) {
+                    federationBox.style.animation = 'pulse 0.5s ease-in-out 3';
+                    federationBox.style.boxShadow = '0 0 20px #27ae60';
+                    const timeout = setTimeout(() => {
+                        federationBox.style.animation = '';
+                        federationBox.style.boxShadow = '';
+                        callback();
+                    }, 1500);
+                    this.animationTimeouts.push(timeout);
+                }
+            }
+
+            animatePacket(packet, startX, startY, endX, endY, duration, callback) {
+                let startTime = null;
+                const animate = (currentTime) => {
+                    if (!startTime) startTime = currentTime;
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    const x = startX + (endX - startX) * progress + Math.sin(progress * 8) * 3;
+                    const y = startY + (endY - startY) * progress + Math.cos(progress * 6) * 2;
+                    
+                    packet.style.left = x + 'px';
+                    packet.style.top = y + 'px';
+                    packet.style.transform = `rotate(${progress * 180}deg)`;
+                    
+                    if (progress < 1) {
+                        const frameId = requestAnimationFrame(animate);
+                        this.animationFrames.push(frameId);
+                    } else {
+                        if (packet.parentNode) {
+                            packet.parentNode.removeChild(packet);
+                        }
+                        if (callback) callback();
+                    }
+                };
+                const initialFrameId = requestAnimationFrame(animate);
+                this.animationFrames.push(initialFrameId);
+            }
+
+            cancelAndResetAnimation() {
+                // Clear all timeouts
+                this.animationTimeouts.forEach(timeout => clearTimeout(timeout));
+                this.animationTimeouts = [];
+                
+                // Clear all animation frames
+                this.animationFrames.forEach(frame => cancelAnimationFrame(frame));
+                this.animationFrames = [];
+                
+                // Clear all animations and visual elements
+                this.clearAnimations();
+                this.clearStepLabels();
+                
+                // Re-enable the Go button
+                const goBtn = document.getElementById('go-button');
+                goBtn.disabled = false;
+                
+                // Reset any visual effects on federation/warehouse elements
+                const federationBox = document.getElementById('federation-dest');
+                if (federationBox) {
+                    federationBox.style.animation = '';
+                    federationBox.style.boxShadow = '';
+                }
+                
+                const queryRouter = document.getElementById('query-router');
+                if (queryRouter) {
+                    queryRouter.style.animation = '';
+                    queryRouter.style.boxShadow = '';
+                }
+                
+                const warehouse = document.getElementById('data-warehouse');
+                if (warehouse) {
+                    warehouse.style.animation = '';
+                    warehouse.style.boxShadow = '';
+                }
+            }
+
+            clearAnimations() {
+                if (this.animationInterval) {
+                    clearInterval(this.animationInterval);
+                    this.animationInterval = null;
+                }
+                
+                document.querySelectorAll('.data-packet').forEach(packet => {
+                    if (packet.parentNode) {
+                        packet.parentNode.removeChild(packet);
+                    }
+                });
+                
+                // Hide result boxes when clearing animations
+                const resultBox = document.getElementById('result-box');
+                if (resultBox) {
+                    resultBox.style.display = 'none';
+                    resultBox.style.animation = '';
+                }
+                
+                const queryResultBox = document.getElementById('query-result-box');
+                if (queryResultBox) {
+                    queryResultBox.style.display = 'none';
+                    queryResultBox.style.animation = '';
+                }
+                
+                const replicationResultBox = document.getElementById('replication-result-box');
+                if (replicationResultBox) {
+                    replicationResultBox.style.display = 'none';
+                    replicationResultBox.style.animation = '';
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            new WireframeVisualization();
+        });
+    </script>
+</body>
+</html>
